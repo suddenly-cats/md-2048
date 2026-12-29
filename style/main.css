@@ -636,6 +636,63 @@ hr {
     @media screen and (max-width: 520px) {
       .tile.tile-536870912 .tile-inner {
         font-size: 10px; } }
+  @-webkit-keyframes black-shirt-tao-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(168, 176, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 80px 34px rgba(168, 176, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  @-moz-keyframes black-shirt-tao-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(168, 176, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 80px 34px rgba(168, 176, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  @keyframes black-shirt-tao-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(168, 176, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 80px 34px rgba(168, 176, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  .tile.tile-1073741824 .tile-inner {
+    color: #f9f6f2;
+    background: #a8b0e0;
+    box-shadow: 0 0 30px 10px rgba(168, 176, 224, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    -webkit-animation: black-shirt-tao-glow 1.6s ease-in-out infinite;
+    -moz-animation: black-shirt-tao-glow 1.6s ease-in-out infinite;
+    animation: black-shirt-tao-glow 1.6s ease-in-out infinite; }
+    @media screen and (max-width: 520px) {
+      .tile.tile-1073741824 .tile-inner {
+        font-size: 10px; } }
+  @-webkit-keyframes shake-head-tao-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(188, 168, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 84px 36px rgba(188, 168, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  @-moz-keyframes shake-head-tao-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(188, 168, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 84px 36px rgba(188, 168, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  @keyframes shake-head-tao-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(188, 168, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 84px 36px rgba(188, 168, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  .tile.tile-2147483648 .tile-inner {
+    color: #f9f6f2;
+    background: #bca8e0;
+    box-shadow: 0 0 30px 10px rgba(188, 168, 224, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    -webkit-animation: shake-head-tao-glow 1.6s ease-in-out infinite;
+    -moz-animation: shake-head-tao-glow 1.6s ease-in-out infinite;
+    animation: shake-head-tao-glow 1.6s ease-in-out infinite; }
+    @media screen and (max-width: 520px) {
+      .tile.tile-2147483648 .tile-inner {
+        font-size: 10px; } }
+  @-webkit-keyframes huan-shou-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(216, 168, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 88px 38px rgba(216, 168, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  @-moz-keyframes huan-shou-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(216, 168, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 88px 38px rgba(216, 168, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  @keyframes huan-shou-glow {
+    0%, 100% { box-shadow: 0 0 18px 4px rgba(216, 168, 224, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    50%      { box-shadow: 0 0 88px 38px rgba(216, 168, 224, 1), inset 0 0 0 2px rgba(255, 255, 255, 1); } }
+  .tile.tile-4294967296 .tile-inner {
+    color: #f9f6f2;
+    background: #d8a8e0;
+    box-shadow: 0 0 30px 10px rgba(216, 168, 224, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    -webkit-animation: huan-shou-glow 1.6s ease-in-out infinite;
+    -moz-animation: huan-shou-glow 1.6s ease-in-out infinite;
+    animation: huan-shou-glow 1.6s ease-in-out infinite; }
+    @media screen and (max-width: 520px) {
+      .tile.tile-4294967296 .tile-inner {
+        font-size: 10px; } }
 
 .karma {font-size: smaller;}
 #progress {
