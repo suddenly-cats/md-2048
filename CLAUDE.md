@@ -35,6 +35,7 @@ Reaching a new highest tier from `WIN_VALUE` up plays a celebration
 (`js/celebration.js`). `CELEBRATION_EFFECTS` has one entry per tier in ladder
 order, starting at Attending; effects are cumulative. When appending a tier,
 append an entry too (otherwise it reuses the full top-level celebration).
+Tiers whose name contains "Tao" also show `meta/taoface.png`.
 Preview one in the console: `Celebration.start(<value>)`.
 
 ### Do NOT insert a tier in the middle

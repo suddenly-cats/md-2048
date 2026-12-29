@@ -31,6 +31,10 @@ var Celebration = (function () {
   var MAX_PARTICLES = 900;
   var current = null;
 
+  // Shown in the celebrations of tiers with "Tao" in their name
+  var taoFace = new Image();
+  taoFace.src = "meta/taoface.png";
+
   function rand(min, max) { return min + Math.random() * (max - min); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
@@ -46,9 +50,13 @@ var Celebration = (function () {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  function makeBanner(value, rainbow) {
+  function tierName(value) {
     var plain = document.createElement("div");
     plain.innerHTML = val2caption(value); // Captions contain sizing markup
+    return plain.textContent;
+  }
+
+  function makeBanner(title, rainbow, face) {
     var banner = document.createElement("div");
     var intro  = document.createElement("div");
     var name   = document.createElement("div");
@@ -56,9 +64,16 @@ var Celebration = (function () {
     intro.className   = "celebration-intro";
     name.className    = "celebration-name";
     intro.textContent = result_msg;
-    name.textContent  = plain.textContent;
+    name.textContent  = title;
     banner.appendChild(intro);
     banner.appendChild(name);
+    if (face) {
+      var image = document.createElement("img");
+      image.className = "celebration-face";
+      image.src = face.src;
+      image.alt = "";
+      banner.insertBefore(image, intro);
+    }
     document.body.appendChild(banner);
     return banner;
   }
@@ -71,6 +86,23 @@ var Celebration = (function () {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(emoji, 32, 35);
+    return sprite;
+  }
+
+  function faceSprite(face) {
+    var w = face.naturalWidth, h = face.naturalHeight, r = w / 5;
+    var sprite = document.createElement("canvas");
+    sprite.width = w;
+    sprite.height = h;
+    var ctx = sprite.getContext("2d");
+    ctx.beginPath(); // Rounded corners
+    ctx.moveTo(r, 0);
+    ctx.arcTo(w, 0, w, h, r);
+    ctx.arcTo(w, h, 0, h, r);
+    ctx.arcTo(0, h, 0, 0, r);
+    ctx.arcTo(0, 0, w, 0, r);
+    ctx.clip();
+    ctx.drawImage(face, 0, 0);
     return sprite;
   }
 
@@ -101,7 +133,9 @@ var Celebration = (function () {
 
     var duration = 2.5 + 0.35 * level; // Seconds during which things spawn
     var run = current = { animations: [] };
-    if (has.banner) run.banner = makeBanner(value, has.rainbow);
+    var title = tierName(value);
+    var face = /tao/i.test(title) && taoFace.naturalWidth ? taoFace : null;
+    if (has.banner) run.banner = makeBanner(title, has.rainbow, face);
 
     if (reducedMotion()) { // Just the banner, nothing moving
       run.timeout = setTimeout(stop, duration * 1000);
@@ -202,6 +236,14 @@ var Celebration = (function () {
             gravity: 60, drag: 0, life: 6, size: rand(28, 48) * scale,
             sprite: pick(sprites), rotation: rand(-0.4, 0.4), spin: rand(-1.5, 1.5) });
     });
+    if (face) {
+      var faceImage = faceSprite(face);
+      emit(0.3, 0.55, function () {
+        add({ type: "emoji", x: rand(0.05, 0.95) * W, y: -80, vx: rand(-20, 20),
+              vy: rand(110, 200), gravity: 40, drag: 0, life: 8, size: rand(80, 120) * scale,
+              sprite: faceImage, rotation: rand(-0.25, 0.25), spin: rand(-0.3, 0.3) });
+      });
+    }
     if (has.rings) emit(0, 1.4, function () {
       add({ type: "ring", x: center.x, y: center.y, vx: 0, vy: 0, gravity: 0, drag: 0,
             life: 1.4, size: Math.max(W, H) * 0.6, color: pick(COLORS) });
@@ -275,7 +317,8 @@ var Celebration = (function () {
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
         if (p.type === "emoji") {
-          ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
+          var width = p.size * p.sprite.width / p.sprite.height; // size is the height
+          ctx.drawImage(p.sprite, -width / 2, -p.size / 2, width, p.size);
         } else {
           ctx.scale(1, Math.cos(p.age * p.spin)); // Tumble
           ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);

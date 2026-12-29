@@ -1097,6 +1097,10 @@ hr {
 .celebration-name {
   font-size: 64px;
   line-height: 1.1; }
+.celebration-face {
+  height: 130px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 4px #fff, 0 0 30px 8px rgba(237, 194, 46, 0.9); }
 .celebration-rainbow .celebration-name {
   color: #d8508c;
   -webkit-animation: celebration-hue 3s linear infinite;
@@ -1107,7 +1111,8 @@ hr {
   to { filter: hue-rotate(360deg); } }
 @media screen and (max-width: 520px) {
   .celebration-intro { font-size: 14px; }
-  .celebration-name { font-size: 36px; } }
+  .celebration-name { font-size: 36px; }
+  .celebration-face { height: 80px; } }
 @media (prefers-reduced-motion: reduce) {
   .celebration-banner, .celebration-rainbow .celebration-name {
     -webkit-animation: none;
