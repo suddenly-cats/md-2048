@@ -32,6 +32,13 @@ Current English ladder (index → value → name):
 2. That's it for functionality — it will render with the default `tile-super`
    style unless you give it its own color (below).
 
+### Celebrations
+Reaching a new highest tier from `WIN_VALUE` up plays a celebration
+(`js/celebration.js`). `CELEBRATION_EFFECTS` has one entry per tier in ladder
+order, starting at Attending; effects are cumulative. When appending a tier,
+append an entry too (otherwise it reuses the full top-level celebration).
+Preview one in the console: `Celebration.start(<value>)`.
+
 ### Do NOT insert a tier in the middle
 The win condition is a fixed value, `WIN_VALUE` in `js/game_manager.js`
 (8192 = Attending; reaching it sets `won`), and progress

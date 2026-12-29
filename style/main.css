@@ -1070,3 +1070,45 @@ hr {
       margin-top: 90px !important; }
     .game-message .lower {
       margin-top: 30px !important; } }
+
+.celebration-canvas, .celebration-banner {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1000; }
+.celebration-canvas {
+  height: 100%; }
+.celebration-banner {
+  top: 5vh;
+  z-index: 1001;
+  text-align: center;
+  font-weight: bold;
+  color: #776e65;
+  text-shadow: 0 0 12px #faf8ef, 0 0 12px #faf8ef, 0 0 24px #faf8ef;
+  transition: opacity 0.6s;
+  -webkit-animation: appear 400ms ease;
+  animation: appear 400ms ease; }
+.celebration-banner.celebration-leaving {
+  opacity: 0; }
+.celebration-intro {
+  font-size: 22px; }
+.celebration-name {
+  font-size: 64px;
+  line-height: 1.1; }
+.celebration-rainbow .celebration-name {
+  color: #d8508c;
+  -webkit-animation: celebration-hue 3s linear infinite;
+  animation: celebration-hue 3s linear infinite; }
+@-webkit-keyframes celebration-hue {
+  to { -webkit-filter: hue-rotate(360deg); } }
+@keyframes celebration-hue {
+  to { filter: hue-rotate(360deg); } }
+@media screen and (max-width: 520px) {
+  .celebration-intro { font-size: 14px; }
+  .celebration-name { font-size: 36px; } }
+@media (prefers-reduced-motion: reduce) {
+  .celebration-banner, .celebration-rainbow .celebration-name {
+    -webkit-animation: none;
+    animation: none; } }

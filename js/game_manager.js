@@ -19,6 +19,7 @@ function GameManager(size, InputManager, Actuator, StorageManager) {
 // Restart the game
 GameManager.prototype.restart = function () {
   this.storageManager.clearGameState();
+  Celebration.stop();
   this.actuator.continueGame(); // Clear the game won/lost message
   this.setup();
 };
@@ -179,6 +180,7 @@ GameManager.prototype.move = function (direction) {
   var vector     = this.getVector(direction);
   var traversals = this.buildTraversals(vector);
   var moved      = false;
+  var oldMaxTile = this.maxTile;
 
   // Save the current tile positions and remove merger information
   this.prepareTiles();
@@ -270,6 +272,11 @@ GameManager.prototype.move = function (direction) {
     }
 
     this.actuate();
+
+    // Celebrate each new highest tier, from the winning tile upwards
+    if (this.maxTile > oldMaxTile && this.maxTile >= WIN_VALUE) {
+      Celebration.start(this.maxTile);
+    }
   }
 };
 
