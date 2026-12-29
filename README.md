@@ -8,8 +8,7 @@ Feel free to fork and create your own version of 2048. A few suggestions on what
 
 - Change tile names in `html_actuator.js`;
 - Change game description in `index.html`;
-- Change the detection of user's preferred language in `application.js` (if not required, remove the detection code and `i18n.js`);
-- Update `i18n.js` with your changes (`i18n.js` is a later addition that implements a language switch - the game should be able to run without it);
+- Update the tier names and other text in `i18n.js`;
 - Change screenshots and icons in `meta/`;
 - Change the `appID` and choose when to prompt a mobile user to add this web app to their home screen, near `addToHomescreen` in `index.html`.
 

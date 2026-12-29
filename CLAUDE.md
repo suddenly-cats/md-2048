@@ -11,23 +11,21 @@ vanilla JS + CSS, no build step, no package manager. Deployed via GitHub Pages.
 Tiles are powers of two, but each value is shown as a **named brick** (a career
 ladder), not a number. The names are the "tiers".
 
-- **Tier names** live in `js/i18n.js`, in the `captions` array. There are several
-  copies: two English variants inside `update_captions()` (one for
-  `window.innerWidth < 520`, one for desktop — keep them in sync), plus separate
-  Chinese arrays in `use_simplified()` / `use_traditional()` (different,
-  shorter PhD theme — usually leave these alone; English is the default).
+- **Tier names** live in `js/i18n.js`, in the `captions` array. There are two
+  copies inside `update_captions()` (one for `window.innerWidth < 520`, one for
+  desktop — keep them in sync). The game is English-only.
 - **Value → name mapping** is in `js/html_actuator.js` → `val2caption(val)`:
   tile value `2^k` maps to `captions[k-1]`. So index 0 = "Coffee" (2),
   index 10 = "Chief" (2048), and the last index is the highest tier.
   If a value exceeds the array, the raw number is shown (graceful fallback),
   so appending caption entries is always safe.
 
-Current English ladder (index → value → name):
+Current ladder (index → value → name):
 `0:2 Coffee … 10:2048 Chief … 18:524288 GOD, 19:1048576 Bab,
 20:2097152 Junior, 21:4194304 "Junior Junior"`.
 
 ### Adding a new HIGHEST tier (the easy, non-disruptive case)
-1. Append the name to **both** English `captions` arrays in `update_captions()`
+1. Append the name to **both** `captions` arrays in `update_captions()`
    (the new value is automatically 2× the previous highest).
 2. That's it for functionality — it will render with the default `tile-super`
    style unless you give it its own color (below).
