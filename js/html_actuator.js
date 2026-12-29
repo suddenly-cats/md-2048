@@ -61,7 +61,7 @@ var val2caption = function(val){
   var idx = -1;
   var n = 1;
   while(n < val) {
-    n <<= 1;
+    n *= 2; // Not a bit shift: that overflows at 2^31 and never terminates
     idx++;
   }
   if(idx >= 0 && idx < captions.length)
