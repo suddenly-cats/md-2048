@@ -33,9 +33,9 @@ Current English ladder (index → value → name):
    style unless you give it its own color (below).
 
 ### Do NOT insert a tier in the middle
-The win condition is **hardcoded at value 2048** (`js/game_manager.js`:
-`next.value >= 2048` / `merged.value === 2048` set `won`), and progress
-messages key off numeric `maxTile` thresholds. Inserting a tier below 2048
+The win condition is a fixed value, `WIN_VALUE` in `js/game_manager.js`
+(8192 = Attending; reaching it sets `won`), and progress
+messages key off numeric `maxTile` thresholds. Inserting a tier below 8192
 silently changes which label sits on the win tile and shifts every higher tier.
 Always **append at the top** instead.
 

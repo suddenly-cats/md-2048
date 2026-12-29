@@ -150,13 +150,14 @@ HTMLActuator.prototype.updateBestScore = function (bestScore) {
 
 HTMLActuator.prototype.message = function (ended) {
   var type    = ended ? "game-won" : "game-over";
-  var message = window.game.won ? result_msg + "MD!" : result_msg + "<abbr title='Certificate of Postgraduate Studies'>CPGS</abbr>!";
+  var message = result_msg + "<abbr title='Certificate of Postgraduate Studies'>CPGS</abbr>!";
   if(!window.game.won) {
-    if(window.game.maxTile >= 1024) message = "One step away!";
+    if(window.game.maxTile >= WIN_VALUE / 2) message = "One step away!";
     else if(window.game.maxTile >= 512) message = "Not bad!";
   }
-  else if(window.game.maxTile > 2048) {
+  else {
     message = result_msg + val2caption(window.game.maxTile) + "!";
+    message = message.replace(/^You got a ((<[^>]*>)*[AEIO])/, "You got an $1");
   }
 
   this.messageContainer.classList.add(type);

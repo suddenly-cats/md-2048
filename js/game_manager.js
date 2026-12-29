@@ -1,3 +1,5 @@
+var WIN_VALUE = 8192; // Tile that wins the game (Attending)
+
 function GameManager(size, InputManager, Actuator, StorageManager) {
   this.size           = size; // Size of the grid
   this.inputManager   = new InputManager;
@@ -21,7 +23,7 @@ GameManager.prototype.restart = function () {
   this.setup();
 };
 
-// Keep playing after winning (allows going over 2048)
+// Keep playing after winning (allows going over WIN_VALUE)
 GameManager.prototype.keepPlaying = function () {
   this.keepPlaying = true;
   this.actuator.continueGame(); // Clear the game won/lost message
@@ -45,6 +47,10 @@ GameManager.prototype.setup = function () {
     this.won         = previousState.won;
     this.keepPlaying = previousState.keepPlaying;
     this.maxTile     = previousState.maxTile || 4;
+    if (this.maxTile < WIN_VALUE) { // Saved when the winning tile was lower
+      this.won         = false;
+      this.keepPlaying = false;
+    }
     this.garbCount   = previousState.garbCount || 0;
     this.karma       = previousState.karma || 0;
     this.relTime     = previousState.relTime || null;
@@ -201,7 +207,7 @@ GameManager.prototype.move = function (direction) {
             if (next.benefitedFrom != self.relTime) {
               next.value *= 2;
               if (next.value > self.maxTile) self.maxTile = next.value;
-              if (next.value >= 2048) self.won = true;
+              if (next.value >= WIN_VALUE) self.won = true;
               next.benefitedFrom = self.relTime;
               self.karma++;
               moved = true;
@@ -233,7 +239,7 @@ GameManager.prototype.move = function (direction) {
             self.grid.insertTile(merged);
             self.score += merged.value;
             if (merged.value > self.maxTile) self.maxTile = merged.value;
-            if (merged.value === 2048) self.won = true;
+            if (merged.value === WIN_VALUE) self.won = true;
           }
           else {
             self.grid.removeTile(next);
